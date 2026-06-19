@@ -1,0 +1,120 @@
+[
+  {
+    "id": 1,
+    "intent": "Follow up after a client meeting to share next steps",
+    "facts": [
+      "Meeting was on Tuesday about the Q3 marketing campaign",
+      "Agreed on a budget of $50,000",
+      "Timeline starts July 1st",
+      "Need signed contract by June 25th"
+    ],
+    "tone": "formal"
+  },
+  {
+    "id": 2,
+    "intent": "Request proposal details from a vendor",
+    "facts": [
+      "Need pricing for 3 service tiers",
+      "Implementation timeline required",
+      "References from 2 similar clients needed",
+      "Deadline for submission is June 30th"
+    ],
+    "tone": "formal"
+  },
+  {
+    "id": 3,
+    "intent": "Apologize for a delayed product shipment",
+    "facts": [
+      "Order #8842 was supposed to arrive June 10th",
+      "Delay caused by supply chain disruption",
+      "New estimated delivery is June 24th",
+      "Offering 15% discount on next order as compensation"
+    ],
+    "tone": "empathetic"
+  },
+  {
+    "id": 4,
+    "intent": "Introduce a new team member to the department",
+    "facts": [
+      "Name: Sarah Chen, joining as Senior Data Analyst",
+      "Previously at Microsoft for 5 years",
+      "Will lead the customer insights initiative",
+      "Start date: June 24th",
+      "Reports to David Kim, VP of Analytics"
+    ],
+    "tone": "enthusiastic"
+  },
+  {
+    "id": 5,
+    "intent": "Propose a partnership opportunity to another company",
+    "facts": [
+      "Our platform has 500,000 active users",
+      "Partnership would integrate their payment API",
+      "Revenue share model: 70/30 split",
+      "Projected $2M additional revenue in first year",
+      "Want to schedule a call next week to discuss"
+    ],
+    "tone": "persuasive"
+  },
+  {
+    "id": 6,
+    "intent": "Respond to a customer complaint about software bugs",
+    "facts": [
+      "Customer reported 3 bugs in the reporting module",
+      "Engineering team has identified root causes",
+      "Patch will be deployed by Friday June 20th",
+      "Offering a free month of service",
+      "Dedicated support contact assigned: Mark (mark@company.com)"
+    ],
+    "tone": "apologetic"
+  },
+  {
+    "id": 7,
+    "intent": "Schedule a project kickoff meeting",
+    "facts": [
+      "Project: Website Redesign 2026",
+      "Team: Design, Engineering, Content, Marketing",
+      "Proposed dates: June 23rd or June 24th, 10am-12pm",
+      "Meeting will be hybrid (conference room A + Zoom)",
+      "Agenda: timeline, roles, milestones, Q&A"
+    ],
+    "tone": "casual"
+  },
+  {
+    "id": 8,
+    "intent": "Send a thank-you note after a job interview",
+    "facts": [
+      "Interviewed for Senior Product Manager role",
+      "Interview was on June 16th with Lisa, Tom, and Rachel",
+      "Discussed the mobile app redesign challenge",
+      "Very excited about the company's growth plans in healthcare"
+    ],
+    "tone": "warm"
+  },
+  {
+    "id": 9,
+    "intent": "Provide a project status update to stakeholders",
+    "facts": [
+      "Project: CRM Migration — currently in Phase 2 of 4",
+      "Phase 1 (Data Cleanup) completed on schedule",
+      "Phase 2 (System Integration) is 80% complete, slightly behind",
+      "Key risk: API rate limits from legacy system causing delays",
+      "Mitigation: working with vendor to increase limits",
+      "Overall project still on track for September launch"
+    ],
+    "tone": "confident"
+  },
+  {
+    "id": 10,
+    "intent": "Negotiate a contract renewal with better terms",
+    "facts": [
+      "Current contract expires August 31st",
+      "Have been a customer for 3 years",
+      "Seeking 20% volume discount on renewal",
+      "Competitor offering similar service at 15% lower rate",
+      "Willing to commit to 2-year term for better pricing",
+      "Need response by July 15th to make decision"
+    ],
+    "tone": "confident"
+  }
+]

@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mailcraft — Email Generation Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #121110;
+      --bg-surface: #1a1817;
+      --bg-elevated: #22201d;
+      --bg-hover: #2a2824;
+      --border: #353230;
+      --border-light: #454240;
+      --border-focus: #d4a853;
+      --gold: #d4a853;
+      --gold-soft: rgba(212,168,83,0.08);
+      --gold-glow: rgba(212,168,83,0.15);
+      --gold-light: #e8c97a;
+      --gold-dark: #b8923e;
+      --taupe: #8b8176;
+      --taupe-soft: rgba(139,129,118,0.08);
+      --text: #ece8e3;
+      --text-secondary: #a0988e;
+      --text-muted: #6e655c;
+      --olive: #7a9a6b;
+      --olive-soft: rgba(122,154,107,0.10);
+      --brick: #b55a4a;
+      --brick-soft: rgba(181,90,74,0.10);
+      --radius-sm: 6px;
+      --radius: 8px;
+      --radius-lg: 12px;
+      --radius-xl: 16px;
+      --shadow: 0 1px 3px rgba(0,0,0,0.3);
+      --shadow-lg: 0 8px 32px rgba(0,0,0,0.4);
+      --ease: cubic-bezier(0.25,0.1,0.25,1);
+      --transition: 0.2s var(--ease);
+      --max-w: 1120px;
+      --header-h: 60px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Header */
+    header {
+      position: fixed; top: 0; left: 0; right: 0;
+      height: var(--header-h);
+      background: rgba(18,17,16,0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center;
+      justify-content: space-between;
+      padding: 0 32px;
+      z-index: 100;
+    }
+
+    header::after {
+      content: '';
+      position: absolute;
+      bottom: -1px; left: 32px; right: 32px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent 0%, var(--gold) 20%, var(--gold) 80%, transparent 100%);
+    }
+
+    .logo {
+      display: flex; align-items: center; gap: 10px;
+      font-weight: 600; font-size: 16px; letter-spacing: -0.3px;
+    }
+
+    .logo-mark {
+      width: 28px; height: 28px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold), var(--gold-light));
+      display: flex; align-items: center; justify-content: center;
+      color: #121110; font-size: 14px; font-weight: 700;
+    }
+
+    nav { display: flex; align-items: center; gap: 4px; }
+
+    nav a {
+      text-decoration: none;
+      font-size: 13px; font-weight: 500;
+      color: var(--text-secondary);
+      padding: 6px 14px;
+      border-radius: var(--radius-sm);
+      transition: var(--transition);
+      cursor: pointer;
+    }
+
+    nav a:hover { color: var(--text); background: var(--bg-hover); }
+
+    nav .nav-cta {
+      padding: 7px 18px;
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+      color: #121110 !important;
+      font-weight: 600;
+      font-size: 13px;
+      margin-left: 8px;
+    }
+
+    nav .nav-cta:hover { box-shadow: 0 0 20px var(--gold-glow); background: linear-gradient(135deg, var(--gold), var(--gold-light)); }
+
+    /* Hero */
+    .hero {
+      padding: 140px 24px 80px;
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-glow) 50%, transparent);
+    }
+
+    .hero-label {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 12px; font-weight: 600;
+      color: var(--gold);
+      text-transform: uppercase; letter-spacing: 1.2px;
+      padding: 5px 16px;
+      border-radius: 100px;
+      background: var(--gold-soft);
+      border: 1px solid rgba(212,168,83,0.15);
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-size: 52px;
+      font-weight: 700;
+      letter-spacing: -2px;
+      line-height: 1.08;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 .gold {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-dark));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero p {
+      font-size: 17px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      max-width: 540px;
+      margin: 0 auto 36px;
+    }
+
+    .hero-actions { display: flex; align-items: center; justify-content: center; gap: 10px; }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 28px;
+      border-radius: var(--radius);
+      font-family: inherit;
+      font-size: 14px; font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: var(--transition);
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+      color: #121110;
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 0 24px var(--gold-glow);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:active { transform: translateY(0); }
+
+    .btn-primary.loading .btn-label { visibility: hidden; }
+    .btn-primary.loading .spinner { display: inline-block; }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text-secondary);
+    }
+
+    .btn-secondary:hover { color: var(--text); background: var(--bg-hover); }
+
+    .spinner {
+      display: none;
+      width: 16px; height: 16px;
+      border: 2px solid rgba(0,0,0,0.15);
+      border-top-color: #121110;
+      border-radius: 50%;
+      animation: spin 0.6s linear infinite;
+      position: absolute;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .hero-metrics {
+      display: flex; justify-content: center; gap: 32px;
+      margin-top: 44px; flex-wrap: wrap;
+    }
+
+    .hero-metrics .m {
+      font-size: 13px; color: var(--text-muted);
+    }
+
+    .hero-metrics .m strong { color: var(--text); font-weight: 600; }
+
+    /* Section */
+    section { padding: 80px 24px; }
+
+    section.alt { background: var(--bg-surface); }
+
+    .inner { max-width: var(--max-w); margin: 0 auto; }
+
+    .section-label {
+      font-size: 11px; font-weight: 600;
+      color: var(--gold);
+      text-transform: uppercase; letter-spacing: 1px;
+      margin-bottom: 12px;
+      display: flex; align-items: center; gap: 8px;
+    }
+
+    .section-label .num { color: var(--taupe); font-weight: 400; }
+
+    .section-heading {
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: -1px;
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+
+    .section-text {
+      font-size: 15px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+      max-width: 520px;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .split-reverse { direction: rtl; }
+    .split-reverse > * { direction: ltr; }
+
+    /* Card */
+    .card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 28px;
+      transition: var(--transition);
+    }
+
+    .card:hover { border-color: var(--border-light); }
+
+    .card-header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    .card-header h4 {
+      font-size: 12px; font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase; letter-spacing: 0.6px;
+    }
+
+    .card-badge {
+      font-size: 10px; font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 100px;
+      background: var(--gold-soft);
+      color: var(--gold);
+      text-transform: uppercase; letter-spacing: 0.3px;
+    }
+
+    /* Form */
+    .fg { margin-bottom: 18px; }
+
+    .fl {
+      display: block;
+      font-size: 12px; font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .fl .fh { font-weight: 400; color: var(--text-muted); font-size: 11px; }
+
+    .fi, .fta {
+      width: 100%;
+      padding: 10px 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      transition: border-color 0.15s, box-shadow 0.15s;
+      outline: none;
+    }
+
+    .fi:focus, .fta:focus {
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px var(--gold-soft);
+    }
+
+    .fta { resize: vertical; min-height: 48px; line-height: 1.55; }
+
+    .fi::placeholder, .fta::placeholder { color: var(--text-muted); }
+
+    .fr { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+    /* Tags input */
+    .tag-container {
+      display: flex; flex-wrap: wrap; gap: 5px;
+      padding: 7px 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      min-height: 42px; cursor: text;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .tag-container:focus-within {
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px var(--gold-soft);
+    }
+
+    .tag {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 4px 10px;
+      background: var(--gold-soft);
+      border: 1px solid rgba(212,168,83,0.15);
+      border-radius: var(--radius-sm);
+      font-size: 12px; color: var(--gold); font-weight: 500;
+    }
+
+    .tag-remove {
+      cursor: pointer; color: var(--taupe);
+      font-size: 14px; line-height: 1;
+      background: none; border: none; padding: 0;
+      transition: var(--transition);
+    }
+
+    .tag-remove:hover { color: var(--brick); }
+
+    .tag-input {
+      flex: 1; min-width: 100px;
+      border: none; background: transparent;
+      color: var(--text);
+      font-family: inherit; font-size: 13px; outline: none;
+      padding: 3px 0;
+    }
+
+    .tag-input::placeholder { color: var(--text-muted); }
+    .tag-count { font-size: 10px; color: var(--text-muted); margin-left: auto; padding: 0 3px; align-self: center; }
+
+    /* Tone chips */
+    .tone-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+
+    .tone-chip {
+      padding: 6px 14px;
+      border-radius: 100px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 11px; font-weight: 500;
+      cursor: pointer; transition: var(--transition);
+    }
+
+    .tone-chip:hover { border-color: var(--taupe); color: var(--text); }
+    .tone-chip.active {
+      background: var(--gold-soft);
+      border-color: var(--border-focus);
+      color: var(--gold); font-weight: 600;
+    }
+
+    /* Provider selector */
+    .provider-selector { display: flex; gap: 6px; }
+
+    .provider-opt {
+      flex: 1; padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--bg);
+      color: var(--text-muted);
+      font-family: inherit; font-size: 11px; font-weight: 500;
+      cursor: pointer; text-align: center;
+      transition: var(--transition);
+    }
+
+    .provider-opt:hover { border-color: var(--taupe); color: var(--text); }
+    .provider-opt.active {
+      border-color: var(--border-focus);
+      background: var(--gold-soft);
+      color: var(--gold);
+    }
+
+    .provider-opt .pn { display: block; font-weight: 600; font-size: 13px; }
+    .provider-opt .pm { display: block; font-size: 10px; color: var(--taupe); margin-top: 2px; }
+
+    .btn-wrap { margin-top: 8px; }
+    .btn-wrap .btn { width: 100%; justify-content: center; position: relative; }
+
+    /* Output area */
+    .output-area { margin-top: 20px; }
+
+    .output-empty {
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      min-height: 180px;
+      text-align: center;
+      color: var(--text-muted);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+    }
+
+    .output-empty .icon { font-size: 28px; margin-bottom: 10px; opacity: 0.3; }
+    .output-empty h4 { font-size: 14px; font-weight: 500; color: var(--text-secondary); margin-bottom: 4px; }
+    .output-empty p { font-size: 12px; color: var(--text-muted); }
+
+    /* Score strip */
+    .score-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .score-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 8px; text-align: center;
+    }
+
+    .score-card .sv {
+      font-size: 22px; font-weight: 700; line-height: 1.2;
+    }
+
+    .score-card .sl {
+      font-size: 9px; font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase; letter-spacing: 0.5px;
+      margin-top: 3px;
+    }
+
+    .score-card .sb { height: 3px; background: var(--border); border-radius: 2px; margin-top: 7px; overflow: hidden; }
+    .score-card .sbf { height: 100%; border-radius: 2px; transition: width 0.6s var(--ease); }
+
+    .scv-gold { color: var(--gold); } .scv-gold .sbf { background: linear-gradient(90deg, var(--gold-dark), var(--gold)); }
+    .scv-olive { color: var(--olive); } .scv-olive .sbf { background: var(--olive); }
+    .scv-taupe { color: var(--taupe); } .scv-taupe .sbf { background: var(--taupe); }
+    .scv-brick { color: var(--brick); } .scv-brick .sbf { background: var(--brick); }
+
+    .email-preview {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      font-size: 14px; line-height: 1.7;
+      white-space: pre-wrap; word-wrap: break-word;
+      color: var(--text);
+      min-height: 100px; max-height: 420px;
+      overflow-y: auto;
+    }
+
+    .action-bar { display: flex; gap: 6px; margin-top: 12px; }
+    .action-bar .btn { padding: 6px 14px; font-size: 12px; }
+
+    /* Showcase grid */
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 32px;
+    }
+
+    .showcase-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 32px;
+      transition: var(--transition);
+    }
+
+    .showcase-card:hover {
+      border-color: var(--border-light);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .showcase-card .icon {
+      font-size: 28px; margin-bottom: 18px;
+      color: var(--gold); opacity: 0.7;
+    }
+
+    .showcase-card h4 {
+      font-size: 16px; font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .showcase-card p {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .showcase-card .method {
+      display: inline-block;
+      margin-top: 16px;
+      font-size: 11px; font-weight: 600;
+      padding: 3px 12px;
+      border-radius: 100px;
+      background: var(--taupe-soft);
+      color: var(--taupe);
+    }
+
+    /* Scenario list */
+    .scenario-list { margin-top: 8px; }
+
+    .scenario-row {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 4px;
+      overflow: hidden;
+      background: var(--bg-elevated);
+      transition: var(--transition);
+    }
+
+    .scenario-row:hover { border-color: var(--border-light); }
+
+    .scenario-head {
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 14px;
+      cursor: pointer; transition: var(--transition);
+      border: none; background: none; width: 100%;
+      text-align: left; font-family: inherit; color: var(--text);
+    }
+
+    .scenario-head:hover { background: var(--bg-hover); }
+
+    .scenario-id {
+      font-size: 10px; font-weight: 600;
+      color: var(--gold);
+      background: var(--gold-soft);
+      padding: 2px 8px; border-radius: 100px;
+      flex-shrink: 0;
+    }
+
+    .scenario-intent { font-size: 13px; font-weight: 500; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .scenario-tone { font-size: 10px; font-weight: 500; color: var(--taupe); background: var(--taupe-soft); padding: 2px 8px; border-radius: 100px; flex-shrink: 0; }
+    .scenario-fc { font-size: 10px; color: var(--text-muted); flex-shrink: 0; }
+    .scenario-arrow { font-size: 11px; color: var(--text-muted); transition: transform 0.2s; flex-shrink: 0; }
+    .scenario-row.open .scenario-arrow { transform: rotate(90deg); }
+
+    .scenario-body { display: none; padding: 0 14px 14px; border-top: 1px solid var(--border); }
+    .scenario-row.open .scenario-body { display: block; }
+
+    .scenario-body .fact-list { font-size: 12px; color: var(--text-secondary); margin: 10px 0 0; padding-left: 18px; }
+    .scenario-body .fact-list li { margin: 3px 0; }
+    .scenario-body .ref-label { font-size: 10px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.3px; margin: 12px 0 6px; }
+    .scenario-body .ref-email { padding: 12px; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); font-size: 12px; line-height: 1.6; white-space: pre-wrap; max-height: 200px; overflow-y: auto; }
+
+    /* Comparison */
+    .cmp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+    .cmp-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 24px;
+    }
+
+    .cmp-card h4 {
+      font-size: 14px; font-weight: 600; margin-bottom: 12px;
+      display: flex; align-items: center; gap: 8px;
+    }
+
+    .cmp-card.winner {
+      border-color: var(--gold);
+      box-shadow: 0 0 30px rgba(212,168,83,0.06);
+    }
+
+    .cmp-card.winner h4::after {
+      content: 'WINNER';
+      font-size: 9px; font-weight: 700; letter-spacing: 0.5px;
+      color: var(--gold);
+      background: var(--gold-soft);
+      padding: 2px 8px; border-radius: 100px;
+      margin-left: auto;
+    }
+
+    .cmp-scores { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+    .cmp-scores .score-card { padding: 8px 5px; }
+    .cmp-scores .score-card .sv { font-size: 16px; }
+
+    .analysis-box {
+      background: var(--gold-soft);
+      border: 1px solid rgba(212,168,83,0.15);
+      border-radius: var(--radius-xl);
+      padding: 24px; margin: 20px 0;
+    }
+
+    .analysis-box h3 { font-size: 14px; font-weight: 700; margin-bottom: 16px; color: var(--gold); }
+
+    .analysis-item { padding: 10px 0; border-bottom: 1px solid rgba(212,168,83,0.10); }
+    .analysis-item:last-child { border-bottom: none; }
+    .analysis-item .q { font-size: 10px; font-weight: 600; color: var(--taupe); text-transform: uppercase; letter-spacing: 0.3px; margin-bottom: 4px; }
+    .analysis-item .a { font-size: 13px; color: var(--text); line-height: 1.5; }
+
+    /* Table */
+    .table-wrap { max-height: 420px; overflow-y: auto; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-elevated); }
+
+    .table-wrap::-webkit-scrollbar { width: 6px; }
+    .table-wrap::-webkit-scrollbar-track { background: transparent; }
+    .table-wrap::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+    table.dt { width: 100%; border-collapse: collapse; font-size: 12px; }
+    table.dt thead { position: sticky; top: 0; z-index: 2; }
+    table.dt th {
+      text-align: left; padding: 10px 12px; font-weight: 600;
+      color: var(--text-muted); background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      font-size: 10px; text-transform: uppercase; letter-spacing: 0.4px;
+    }
+    table.dt td { padding: 9px 12px; border-bottom: 1px solid var(--border); }
+    table.dt tr:hover td { background: var(--bg-hover); }
+    table.dt .tw { color: var(--olive); font-weight: 600; }
+    table.dt .tl { color: var(--brick); }
+
+    /* Loading overlay */
+    .loading-overlay {
+      display: none;
+      position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(18,17,16,0.78);
+      backdrop-filter: blur(8px);
+      z-index: 200; align-items: center; justify-content: center;
+    }
+
+    .loading-overlay.show { display: flex; }
+
+    .loading-modal {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 36px 40px;
+      text-align: center;
+      max-width: 320px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .loading-spin {
+      width: 36px; height: 36px;
+      border: 3px solid var(--border);
+      border-top-color: var(--gold);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin: 0 auto 16px;
+    }
+
+    .loading-modal h3 { font-size: 16px; font-weight: 600; margin-bottom: 4px; }
+    .loading-modal p { font-size: 13px; color: var(--text-secondary); }
+    .loading-step { font-size: 11px; color: var(--text-muted); margin-top: 8px; font-family: 'DM Sans', monospace; }
+
+    /* Toasts */
+    .toast-container {
+      position: fixed; bottom: 24px; right: 24px;
+      z-index: 300; display: flex; flex-direction: column; gap: 6px;
+      pointer-events: none;
+    }
+
+    .toast {
+      pointer-events: auto;
+      padding: 10px 18px;
+      border-radius: var(--radius);
+      font-size: 13px; font-weight: 500;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-lg);
+      animation: toastIn 0.25s var(--ease);
+      display: flex; align-items: center; gap: 8px;
+    }
+
+    .toast-success { border-left: 3px solid var(--olive); }
+    .toast-error { border-left: 3px solid var(--brick); }
+    .toast-info { border-left: 3px solid var(--gold); }
+
+    @keyframes toastIn {
+      from { transform: translateX(12px); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    @keyframes toastOut {
+      from { opacity: 1; }
+      to { opacity: 0; }
+    }
+
+    /* Footer */
+    footer {
+      padding: 48px 24px 36px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+
+    footer p { font-size: 13px; color: var(--text-muted); }
+
+    /* Scroll animations */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Focus visible */
+    button:focus-visible, input:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--border-focus);
+      outline-offset: 2px;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 32px; letter-spacing: -1.2px; }
+      .hero p { font-size: 15px; }
+      .hero-metrics { gap: 14px; }
+      .split { grid-template-columns: 1fr; gap: 36px; }
+      .split-reverse { direction: ltr; }
+      .section-heading { font-size: 24px; }
+      .showcase-grid { grid-template-columns: 1fr; }
+      .cmp-grid { grid-template-columns: 1fr; }
+      .fr { grid-template-columns: 1fr; }
+      .score-strip { grid-template-columns: repeat(2, 1fr); }
+      nav a:not(.nav-cta) { display: none; }
+      header { padding: 0 16px; }
+      section { padding: 60px 16px; }
+    }
+
+    @media (max-width: 480px) {
+      .hero { padding: 120px 16px 60px; }
+      .hero h1 { font-size: 26px; }
+      .card { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="logo">
+      <span class="logo-mark">M</span>
+      Mailcraft
+    </div>
+    <nav>
+      <a onclick="event.preventDefault();document.getElementById('compose').scrollIntoView({behavior:'smooth'})">Compose</a>
+      <a onclick="event.preventDefault();document.getElementById('scenarios').scrollIntoView({behavior:'smooth'})">Scenarios</a>
+      <a onclick="event.preventDefault();document.getElementById('compare').scrollIntoView({behavior:'smooth'})">Compare</a>
+      <a class="nav-cta" onclick="event.preventDefault();document.getElementById('evalBtn').click()">Run Evaluation</a>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-label">&#9679; Email Generation Assistant</div>
+    <h1>Professional emails,<br>powered by <span class="gold">reasoned AI</span></h1>
+    <p>Three inputs — Intent, Facts, Tone. One polished email. Chain-of-Thought prompting across Gemini and DeepSeek, with three custom metrics to measure quality.</p>
+    <div class="hero-actions">
+      <button class="btn btn-primary" onclick="document.getElementById('compose').scrollIntoView({behavior:'smooth'})">Try it</button>
+      <button class="btn btn-secondary" onclick="document.getElementById('compare').scrollIntoView({behavior:'smooth'})">See comparison</button>
+    </div>
+    <div class="hero-metrics">
+      <span class="m"><strong>Chain-of-Thought</strong> prompting</span>
+      <span class="m"><strong>3</strong> custom metrics</span>
+      <span class="m"><strong>10</strong> test scenarios</span>
+      <span class="m"><strong>2</strong> model providers</span>
+    </div>
+  </section>
+
+  <!-- Compose -->
+  <section class="alt" id="compose">
+    <div class="inner">
+      <div class="split">
+        <div class="fade-in">
+          <div class="section-label"><span class="num">01</span> Compose</div>
+          <h2 class="section-heading">Generate emails in seconds</h2>
+          <p class="section-text">Describe what you need, list the key facts, pick a tone, and choose your model. The assistant handles the rest.</p>
+        </div>
+        <div class="fade-in">
+          <div class="card">
+            <div class="card-header">
+              <h4>Compose</h4>
+              <span class="card-badge">CoT</span>
+            </div>
+
+            <div class="fg">
+              <label class="fl">Intent <span class="fh">— what should this achieve?</span></label>
+              <textarea class="fta" id="genIntent" rows="2" placeholder="e.g., Follow up after a client meeting about Q3 budget allocations" style="min-height:52px;"></textarea>
+            </div>
+
+            <div class="fg">
+              <label class="fl">Key Facts <span class="fh">— press Enter after each</span></label>
+              <div class="tag-container" id="factsContainer">
+                <input class="tag-input" id="factsInput" placeholder="Add a fact..." />
+                <span class="tag-count" id="factCount">0</span>
+              </div>
+            </div>
+
+            <div class="fr">
+              <div class="fg">
+                <label class="fl">Tone</label>
+                <div class="tone-chips" id="toneChips">
+                  <button class="tone-chip active" data-tone="formal">Formal</button>
+                  <button class="tone-chip" data-tone="casual">Casual</button>
+                  <button class="tone-chip" data-tone="urgent">Urgent</button>
+                  <button class="tone-chip" data-tone="empathetic">Empathetic</button>
+                  <button class="tone-chip" data-tone="enthusiastic">Enthusiastic</button>
+                  <button class="tone-chip" data-tone="persuasive">Persuasive</button>
+                  <button class="tone-chip" data-tone="warm">Warm</button>
+                  <button class="tone-chip" data-tone="confident">Confident</button>
+                </div>
+              </div>
+              <div class="fg">
+                <label class="fl">Provider</label>
+                <div class="provider-selector" id="providerSelector">
+                  <button class="provider-opt active" data-provider="gemini"><span class="pn">Gemini</span><span class="pm">gemini-2.5-flash</span></button>
+                  <button class="provider-opt" data-provider="deepseek"><span class="pn">DeepSeek</span><span class="pm">deepseek-v4-pro</span></button>
+                </div>
+              </div>
+            </div>
+
+            <div class="btn-wrap">
+              <button class="btn btn-primary" id="btnGenerate">
+                <span class="spinner"></span>
+                <span class="btn-label">Generate Email</span>
+              </button>
+            </div>
+
+            <div class="output-area">
+              <div class="score-strip" id="genScores" style="display:none;"></div>
+              <div class="email-preview" id="genEmailOutput" style="display:none;"></div>
+              <div class="output-empty" id="outputEmpty">
+                <div class="icon">&#9993;</div>
+                <h4>Generated email will appear here</h4>
+                <p>Fill in the fields and generate</p>
+              </div>
+              <div class="action-bar">
+                <button class="btn btn-secondary" id="btnCopyEmail" style="display:none;">Copy email</button>
+                <button class="btn btn-secondary" id="btnClearGen">Clear</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Metrics -->
+  <section id="metrics">
+    <div class="inner">
+      <div class="section-label"><span class="num">02</span> Measurement</div>
+      <h2 class="section-heading" style="max-width:600px;">Three custom metrics for email quality</h2>
+      <p class="section-text">Every generated email is scored across three dimensions designed for professional email evaluation.</p>
+      <div class="showcase-grid">
+        <div class="showcase-card fade-in">
+          <div class="icon">&#9678;</div>
+          <h4>Fact Inclusion</h4>
+          <p>Semantic presence of key facts using sentence embeddings and cosine similarity. Threshold: 0.75. Captures paraphrased content naturally.</p>
+          <span class="method">Embedding-based</span>
+        </div>
+        <div class="showcase-card fade-in">
+          <div class="icon">&#9679;</div>
+          <h4>Tone Adherence</h4>
+          <p>Five-dimension evaluation: formality, word choice, structure, emotional register, consistency. Uses an LLM-as-a-Judge rubric.</p>
+          <span class="method">LLM Judge</span>
+        </div>
+        <div class="showcase-card fade-in">
+          <div class="icon">&#9632;</div>
+          <h4>Structural Completeness</h4>
+          <p>Six email elements checked via regex: subject, greeting, body, call-to-action, closing, and signature. Fast, deterministic evaluation.</p>
+          <span class="method">Rule-based</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Scenarios -->
+  <section class="alt" id="scenarios">
+    <div class="inner">
+      <div class="split split-reverse">
+        <div class="fade-in">
+          <div class="section-label"><span class="num">03</span> Scenarios</div>
+          <h2 class="section-heading">Ten diverse test cases</h2>
+          <p class="section-text">Each scenario has a unique tone and facts, with human-written reference emails for comparison.</p>
+        </div>
+        <div class="fade-in">
+          <div class="card">
+            <div class="card-header">
+              <h4>Scenarios</h4>
+              <span class="card-badge">10</span>
+            </div>
+            <div class="scenario-list" id="scenariosList"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Compare -->
+  <section id="compare">
+    <div class="inner">
+      <div class="section-label"><span class="num">04</span> Comparison</div>
+      <h2 class="section-heading">Gemini vs DeepSeek</h2>
+      <p class="section-text" style="margin-bottom:24px;">Both models run the identical prompt across all 10 scenarios, scored by the same 3 metrics.</p>
+
+      <button class="btn btn-primary" id="btnCompare">
+        <span class="spinner"></span>
+        <span class="btn-label">Run Comparison</span>
+      </button>
+
+      <div id="compareResults" style="display:none; margin-top:20px;">
+        <div class="cmp-grid" style="margin-bottom:14px;">
+          <div class="cmp-card" id="compareGeminiBox">
+            <h4>Gemini</h4>
+            <div class="cmp-scores" id="compareGeminiScores"></div>
+          </div>
+          <div class="cmp-card" id="compareDeepseekBox">
+            <h4>DeepSeek</h4>
+            <div class="cmp-scores" id="compareDeepseekScores"></div>
+          </div>
+        </div>
+
+        <div class="analysis-box" id="compareAnalysis"></div>
+
+        <div class="card" style="margin-top:14px;">
+          <div class="card-header"><h4>Side-by-Side Scores</h4></div>
+          <div class="table-wrap">
+            <table class="dt">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Gemini FIS</th>
+                  <th>DeepSeek FIS</th>
+                  <th>Gemini TAS</th>
+                  <th>DeepSeek TAS</th>
+                  <th>Gemini SCS</th>
+                  <th>DeepSeek SCS</th>
+                  <th>Gemini Overall</th>
+                  <th>DeepSeek Overall</th>
+                </tr>
+              </thead>
+              <tbody id="compareTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Evaluate -->
+  <section class="alt" id="evaluate">
+    <div class="inner">
+      <div class="section-label"><span class="num">05</span> Evaluate</div>
+      <h2 class="section-heading">Full pipeline run</h2>
+      <p class="section-text" style="margin-bottom:20px;">Generate and evaluate all 10 scenarios at once for a single provider.</p>
+
+      <div class="fr" style="max-width:400px;">
+        <div class="fg">
+          <label class="fl">Provider</label>
+          <div class="provider-selector" id="evalProviderSelector">
+            <button class="provider-opt active" data-provider="gemini"><span class="pn">Gemini</span><span class="pm">gemini-2.5-flash</span></button>
+            <button class="provider-opt" data-provider="deepseek"><span class="pn">DeepSeek</span><span class="pm">deepseek-v4-pro</span></button>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn btn-primary" id="btnEvaluateAll" style="margin-bottom:24px;">
+        <span class="spinner"></span>
+        <span class="btn-label">Run Evaluation</span>
+      </button>
+
+      <div id="evalResults" style="display:none;">
+        <div class="card" style="margin-bottom:14px;">
+          <div class="card-header"><h4>Summary</h4><span class="card-badge" id="evalBadge">Results</span></div>
+          <div class="score-strip" id="evalSummaryScores"></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h4>Per-Scenario Scores</h4></div>
+          <div class="table-wrap">
+            <table class="dt">
+              <thead>
+                <tr><th>#</th><th>Intent</th><th>Tone</th><th>FIS</th><th>TAS</th><th>SCS</th><th>Overall</th></tr>
+              </thead>
+              <tbody id="evalResultsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>Mailcraft &mdash; Email Generation Assistant &middot; Chain-of-Thought prompting &middot; Gemini &middot; DeepSeek</p>
+    <p style="margin-top: 8px; font-size: 12px; color: var(--text-muted);">Developed by <a href="https://www.linkedin.com/in/shaikatsk/" target="_blank" rel="noopener" style="color: var(--gold); text-decoration: none; font-weight: 600;">Shaikat Sharma</a></p>
+  </footer>
+
+  <!-- Loading -->
+  <div class="loading-overlay" id="loadingOverlay">
+    <div class="loading-modal">
+      <div class="loading-spin"></div>
+      <h3 id="loadTitle">Processing</h3>
+      <p id="loadMessage">Generating email</p>
+      <div class="loading-step" id="loadStep"></div>
+    </div>
+  </div>
+
+  <!-- Toasts -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script>
+    (function() {
+      // Utilities
+      function showLoad(msg, step) {
+        document.getElementById('loadMessage').textContent = msg || 'Generating';
+        document.getElementById('loadStep').textContent = step || '';
+        document.getElementById('loadingOverlay').classList.add('show');
+      }
+      function hideLoad() { document.getElementById('loadingOverlay').classList.remove('show'); }
+
+      function showToast(msg, type) {
+        type = type || 'info';
+        var c = document.getElementById('toastContainer');
+        var t = document.createElement('div');
+        t.className = 'toast toast-' + type;
+        var icon = type === 'success' ? '&#10003;' : type === 'error' ? '&#10007;' : '&#9679;';
+        t.innerHTML = '<span>' + icon + '</span> ' + msg;
+        c.appendChild(t);
+        setTimeout(function() {
+          t.style.animation = 'toastOut 0.2s ease forwards';
+          setTimeout(function() { t.remove(); }, 200);
+        }, 3500);
+      }
+
+      function fmtScore(v, pct) {
+        var n = typeof v === 'string' ? parseFloat(v) : v;
+        if (pct === undefined || pct) return Math.round(n * 100) + '%';
+        return n.toFixed ? n.toFixed(1) : n;
+      }
+
+      function scClass(v, max) {
+        max = max || 100;
+        var p = (v / max) * 100;
+        if (p >= 70) return 'scv-olive';
+        if (p >= 40) return 'scv-gold';
+        return 'scv-brick';
+      }
+
+      // Fade-in on scroll
+      function observeFadeIn() {
+        var els = document.querySelectorAll('.fade-in');
+        if (!els.length) return;
+        var obs = new IntersectionObserver(function(entries) {
+          entries.forEach(function(e) {
+            if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+          });
+        }, { threshold: 0.15 });
+        els.forEach(function(el) { obs.observe(el); });
+      }
+      observeFadeIn();
+
+      // Facts tag input
+      var factsCont = document.getElementById('factsContainer');
+      var factsInp = document.getElementById('factsInput');
+      var facts = [];
+
+      function renderTags() {
+        factsCont.querySelectorAll('.tag').forEach(function(t) { t.remove(); });
+        facts.forEach(function(f, i) {
+          var tag = document.createElement('span');
+          tag.className = 'tag';
+          tag.innerHTML = f + ' <button class="tag-remove" data-i="' + i + '">&times;</button>';
+          factsCont.insertBefore(tag, factsInp);
+        });
+        factsCont.querySelectorAll('.tag-remove').forEach(function(b) {
+          b.addEventListener('click', function() {
+            facts.splice(parseInt(b.dataset.i), 1);
+            renderTags();
+          });
+        });
+        document.getElementById('factCount').textContent = facts.length;
+      }
+
+      function addFact(f) {
+        var t = f.trim();
+        if (t && facts.indexOf(t) === -1) { facts.push(t); renderTags(); }
+      }
+
+      factsInp.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter' || e.key === ',') { e.preventDefault(); addFact(factsInp.value); factsInp.value = ''; }
+      });
+      factsInp.addEventListener('blur', function() { if (factsInp.value.trim()) { addFact(factsInp.value); factsInp.value = ''; } });
+      factsCont.addEventListener('click', function() { factsInp.focus(); });
+
+      // Tone chips
+      document.querySelectorAll('.tone-chip').forEach(function(c) {
+        c.addEventListener('click', function() {
+          document.querySelectorAll('.tone-chip').forEach(function(x) { x.classList.remove('active'); });
+          c.classList.add('active');
+        });
+      });
+
+      // Provider selectors
+      document.querySelectorAll('.provider-selector').forEach(function(s) {
+        s.querySelectorAll('.provider-opt').forEach(function(o) {
+          o.addEventListener('click', function() {
+            s.querySelectorAll('.provider-opt').forEach(function(x) { x.classList.remove('active'); });
+            o.classList.add('active');
+          });
+        });
+      });
+
+      // Generate
+      document.getElementById('btnGenerate').addEventListener('click', async function() {
+        var intent = document.getElementById('genIntent').value.trim();
+        if (!intent) { showToast('Enter an email intent.', 'error'); return; }
+        if (facts.length === 0) { showToast('Add at least one key fact.', 'error'); return; }
+        var tone = (document.querySelector('#toneChips .tone-chip.active') || {}).dataset.tone || 'formal';
+        var provider = (document.querySelector('#providerSelector .provider-opt.active') || {}).dataset.provider || 'gemini';
+        var btn = document.getElementById('btnGenerate');
+        btn.classList.add('loading'); btn.disabled = true;
+        showLoad('Generating email', provider + ' - ' + tone);
+        try {
+          var r = await fetch('/api/generate', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ intent: intent, facts: facts, tone: tone, provider: provider })
+          });
+          var d = await r.json();
+          if (d.error) { showToast(d.error, 'error'); return; }
+          document.getElementById('outputEmpty').style.display = 'none';
+          document.getElementById('genScores').style.display = 'grid';
+          document.getElementById('genEmailOutput').style.display = 'block';
+          document.getElementById('btnCopyEmail').style.display = 'inline-flex';
+          var s = d.scores;
+          document.getElementById('genScores').innerHTML =
+            '<div class="score-card"><div class="sv ' + scClass(s.fis * 100) + '">' + fmtScore(s.fis) + '</div><div class="sl">FIS</div><div class="sb"><div class="sbf" style="width:' + (s.fis * 100) + '%"></div></div></div>' +
+            '<div class="score-card"><div class="sv ' + scClass(s.tas) + '">' + s.tas + '</div><div class="sl">TAS</div><div class="sb"><div class="sbf" style="width:' + s.tas + '%"></div></div></div>' +
+            '<div class="score-card"><div class="sv ' + scClass(s.scs * 100) + '">' + fmtScore(s.scs) + '</div><div class="sl">SCS</div><div class="sb"><div class="sbf" style="width:' + (s.scs * 100) + '%"></div></div></div>' +
+            '<div class="score-card"><div class="sv ' + scClass(s.overall) + '">' + s.overall.toFixed(1) + '</div><div class="sl">Overall</div><div class="sb"><div class="sbf" style="width:' + s.overall + '%"></div></div></div>';
+          document.getElementById('genEmailOutput').textContent = d.email;
+          showToast('Email generated', 'success');
+        } catch (err) { showToast('Failed: ' + err.message, 'error'); }
+        finally { btn.classList.remove('loading'); btn.disabled = false; hideLoad(); }
+      });
+
+      // Copy email
+      document.getElementById('btnCopyEmail').addEventListener('click', function() {
+        var t = document.getElementById('genEmailOutput').textContent;
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(t).then(function() { showToast('Copied', 'success'); });
+        } else {
+          var ta = document.createElement('textarea');
+          ta.value = t; document.body.appendChild(ta); ta.select();
+          document.execCommand('copy'); ta.remove();
+          showToast('Copied', 'success');
+        }
+      });
+
+      // Clear
+      document.getElementById('btnClearGen').addEventListener('click', function() {
+        document.getElementById('genIntent').value = '';
+        facts = []; renderTags();
+        document.getElementById('genScores').style.display = 'none';
+        document.getElementById('genEmailOutput').style.display = 'none';
+        document.getElementById('outputEmpty').style.display = 'flex';
+        document.getElementById('btnCopyEmail').style.display = 'none';
+      });
+
+      // Load scenarios
+      (async function loadScenarios() {
+        try {
+          var r = await fetch('/api/scenarios');
+          var d = await r.json();
+          document.getElementById('scenariosList').innerHTML = d.scenarios.map(function(s) {
+            return '<div class="scenario-row">' +
+              '<button class="scenario-head" onclick="this.parentNode.classList.toggle(\'open\')">' +
+              '<span class="scenario-id">#' + s.id + '</span>' +
+              '<span class="scenario-intent">' + s.intent + '</span>' +
+              '<span class="scenario-tone">' + s.tone + '</span>' +
+              '<span class="scenario-fc">' + (s.facts || []).length + ' facts</span>' +
+              '<span class="scenario-arrow">&#9654;</span></button>' +
+              '<div class="scenario-body">' +
+              '<ul class="fact-list">' + (s.facts || []).map(function(f) { return '<li>' + f + '</li>'; }).join('') + '</ul>' +
+              '<div class="ref-label">Human Reference</div>' +
+              '<div class="ref-email">' + (s.reference_email || 'N/A') + '</div></div></div>';
+          }).join('');
+        } catch (err) {
+          document.getElementById('scenariosList').innerHTML = '<p style="color:var(--brick);padding:12px;">Failed to load scenarios.</p>';
+        }
+      })();
+
+      // Evaluate all
+      document.getElementById('btnEvaluateAll').addEventListener('click', async function() {
+        var prov = (document.querySelector('#evalProviderSelector .provider-opt.active') || {}).dataset.provider || 'gemini';
+        var btn = document.getElementById('btnEvaluateAll');
+        btn.classList.add('loading'); btn.disabled = true;
+        showLoad('Running evaluation', prov + ' - 10 scenarios');
+        try {
+          var r = await fetch('/api/evaluate/all', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ provider: prov })
+          });
+          var d = await r.json();
+          if (d.error) { showToast(d.error, 'error'); return; }
+          document.getElementById('evalResults').style.display = 'block';
+          setTimeout(function() { document.getElementById('evalResults').scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 50);
+          var s = d.summary;
+          document.getElementById('evalBadge').textContent = 'Avg: ' + s.avg_overall.toFixed(1) + '/100';
+          document.getElementById('evalSummaryScores').innerHTML =
+            '<div class="score-card"><div class="sv ' + scClass(s.avg_fis * 100) + '">' + fmtScore(s.avg_fis) + '</div><div class="sl">FIS</div><div class="sb"><div class="sbf" style="width:' + (s.avg_fis * 100) + '%"></div></div></div>' +
+            '<div class="score-card"><div class="sv ' + scClass(s.avg_tas) + '">' + s.avg_tas.toFixed(1) + '</div><div class="sl">TAS</div><div class="sb"><div class="sbf" style="width:' + s.avg_tas + '%"></div></div></div>' +
+            '<div class="score-card"><div class="sv ' + scClass(s.avg_scs * 100) + '">' + fmtScore(s.avg_scs) + '</div><div class="sl">SCS</div><div class="sb"><div class="sbf" style="width:' + (s.avg_scs * 100) + '%"></div></div></div>' +
+            '<div class="score-card"><div class="sv ' + scClass(s.avg_overall) + '">' + s.avg_overall.toFixed(1) + '</div><div class="sl">Overall</div><div class="sb"><div class="sbf" style="width:' + s.avg_overall + '%"></div></div></div>';
+          document.getElementById('evalResultsBody').innerHTML = d.results.map(function(r) {
+            return '<tr><td>#' + r.scenario_id + '</td><td>' + r.intent.substring(0, 40) + '...</td><td>' + r.tone + '</td><td class="' + scClass(r.fis_score * 100) + '">' + fmtScore(r.fis_score) + '</td><td class="' + scClass(r.tas_score) + '">' + r.tas_score + '</td><td class="' + scClass(r.scs_score * 100) + '">' + fmtScore(r.scs_score) + '</td><td class="' + scClass(r.overall_score) + '">' + r.overall_score.toFixed(1) + '</td></tr>';
+          }).join('');
+          showToast('Evaluation complete', 'success');
+        } catch (err) { showToast('Failed: ' + err.message, 'error'); }
+        finally { btn.classList.remove('loading'); btn.disabled = false; hideLoad(); }
+      });
+
+      // Compare
+      document.getElementById('btnCompare').addEventListener('click', async function() {
+        var btn = document.getElementById('btnCompare');
+        btn.classList.add('loading'); btn.disabled = true;
+        showLoad('Running comparison', 'Gemini vs DeepSeek');
+        try {
+          var r = await fetch('/api/compare', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({})
+          });
+          var d = await r.json();
+          if (d.error) { showToast(d.error, 'error'); return; }
+          document.getElementById('compareResults').style.display = 'block';
+          setTimeout(function() { document.getElementById('compareResults').scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 50);
+          var a = d.analysis;
+          var gs = d.gemini.summary;
+          document.getElementById('compareGeminiBox').className = 'cmp-card' + (a.winner === 'gemini' ? ' winner' : '');
+          document.getElementById('compareGeminiScores').innerHTML =
+            '<div class="score-card"><div class="sv ' + scClass(gs.avg_fis * 100) + '">' + fmtScore(gs.avg_fis) + '</div><div class="sl">FIS</div></div>' +
+            '<div class="score-card"><div class="sv ' + scClass(gs.avg_tas) + '">' + gs.avg_tas.toFixed(1) + '</div><div class="sl">TAS</div></div>' +
+            '<div class="score-card"><div class="sv ' + scClass(gs.avg_scs * 100) + '">' + fmtScore(gs.avg_scs) + '</div><div class="sl">SCS</div></div>' +
+            '<div class="score-card"><div class="sv ' + scClass(gs.avg_overall) + '">' + gs.avg_overall.toFixed(1) + '</div><div class="sl">Overall</div></div>';
+          var ds = d.deepseek.summary;
+          document.getElementById('compareDeepseekBox').className = 'cmp-card' + (a.winner === 'deepseek' ? ' winner' : '');
+          document.getElementById('compareDeepseekScores').innerHTML =
+            '<div class="score-card"><div class="sv ' + scClass(ds.avg_fis * 100) + '">' + fmtScore(ds.avg_fis) + '</div><div class="sl">FIS</div></div>' +
+            '<div class="score-card"><div class="sv ' + scClass(ds.avg_tas) + '">' + ds.avg_tas.toFixed(1) + '</div><div class="sl">TAS</div></div>' +
+            '<div class="score-card"><div class="sv ' + scClass(ds.avg_scs * 100) + '">' + fmtScore(ds.avg_scs) + '</div><div class="sl">SCS</div></div>' +
+            '<div class="score-card"><div class="sv ' + scClass(ds.avg_overall) + '">' + ds.avg_overall.toFixed(1) + '</div><div class="sl">Overall</div></div>';
+          document.getElementById('compareAnalysis').innerHTML =
+            '<h3>Analysis</h3>' +
+            '<div class="analysis-item"><div class="q">Which model performed better?</div><div class="a"><strong>' + a.winner_display + '</strong> by <strong>' + a.margin + ' pts</strong> (' + a.gemini_overall.toFixed(1) + ' vs ' + a.deepseek_overall.toFixed(1) + ').</div></div>' +
+            '<div class="analysis-item"><div class="q">Biggest weakness of the runner-up?</div><div class="a"><strong>' + a.loser + '</strong> scored lowest on <strong>' + a.worst_metric + '</strong> at <strong>' + a.worst_metric_value + '</strong>.</div></div>' +
+            '<div class="analysis-item"><div class="q">Production recommendation?</div><div class="a"><strong>' + a.winner_display + '</strong>.</div></div>';
+          document.getElementById('compareTableBody').innerHTML = d.gemini.results.map(function(gr, i) {
+            var dr = d.deepseek.results[i] || {};
+            var fs = gr.fis_score >= dr.fis_score, ts = gr.tas_score >= dr.tas_score, ss = gr.scs_score >= dr.scs_score, os = gr.overall_score >= dr.overall_score;
+            return '<tr><td>#' + gr.scenario_id + '</td>' +
+              '<td class="' + (fs ? 'tw' : 'tl') + '">' + fmtScore(gr.fis_score) + '</td><td class="' + (fs ? 'tl' : 'tw') + '">' + fmtScore(dr.fis_score) + '</td>' +
+              '<td class="' + (ts ? 'tw' : 'tl') + '">' + gr.tas_score + '</td><td class="' + (ts ? 'tl' : 'tw') + '">' + dr.tas_score + '</td>' +
+              '<td class="' + (ss ? 'tw' : 'tl') + '">' + fmtScore(gr.scs_score) + '</td><td class="' + (ss ? 'tl' : 'tw') + '">' + fmtScore(dr.scs_score) + '</td>' +
+              '<td class="' + (os ? 'tw' : 'tl') + '">' + gr.overall_score.toFixed(1) + '</td><td class="' + (os ? 'tl' : 'tw') + '">' + dr.overall_score.toFixed(1) + '</td></tr>';
+          }).join('');
+          showToast('Comparison complete', 'success');
+        } catch (err) { showToast('Failed: ' + err.message, 'error'); }
+        finally { btn.classList.remove('loading'); btn.disabled = false; hideLoad(); }
+      });
+    })();
+  </script>
+</body>
+</html>
