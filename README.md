@@ -112,10 +112,17 @@
 git clone <your-repo-url>
 cd EmailAgent
 
-# 2. Install dependencies
+# 2. Create and activate virtual environment (recommended)
+python -m venv venv
+# Windows:
+venv\Scripts\activate
+# macOS/Linux:
+source venv/bin/activate
+
+# 3. Install dependencies
 pip install -r requirements.txt
 
-# 3. Set up API keys
+# 4. Set up API keys
 cp .env.example .env
 # Edit .env with your actual keys
 ```
